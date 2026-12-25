@@ -147,6 +147,71 @@ svg{display:block}
  .end .stamp{width:64px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+
+/* 読みやすさと地図の進み具合 */
+:root{--ink:#49372a;--paper:#fbf5e8;--green:#235e42;--line:#d3c2a7}
+body{background:#f4efe3}
+.app{max-width:1150px}
+.goal{font-size:1.13rem;font-weight:700}
+.map{gap:7px;padding:7px;background:#fdfbf4;margin-bottom:12px}
+.map li{background:#e9e3d7;border:1px solid #d9c9ae}
+.map li.full{background:#d2e8c9;border-color:#8ab18c;animation:mapFill .4s ease-out}
+.map svg{height:clamp(48px,8vh,74px)}
+.map li.now{box-shadow:0 0 0 2px var(--green)}
+.map-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.92rem;margin:0 0 3px}
+@keyframes mapFill{from{background:#f7e8af;transform:scale(.95)}to{background:#d2e8c9;transform:scale(1)}}
+.top h2{font-size:1.15rem}
+.panel{font-size:1.14rem;background:#fffdf7}
+.panel .big{font-size:clamp(1.25rem,2.4vw,1.65rem)}
+.bubble p{font-size:clamp(1.2rem,2.3vw,1.55rem)}
+.panel .preps svg{height:58px}
+.pick{font-size:1.16rem}
+.say{background:#f4f9f2;border-color:#91ab91}
+.prep-highlight{color:#19643e;background:#e0efd9;border-radius:5px;padding:0 3px;font-weight:800}
+.answer-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chunk-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chunk{border:1px solid #8ca88d;background:white;border-radius:9px;padding:5px 9px;font-size:.96rem;min-height:40px}
+.chunk:disabled{opacity:.45}
+.lesson{max-width:760px;margin:12px auto;text-align:center;background:#fffdf7;border:2px solid var(--line);border-radius:22px;padding:clamp(14px,3vw,30px)}
+.lesson h2{font-size:clamp(1.5rem,4vw,2rem);margin:0 0 12px}
+.lesson p{font-size:1.2rem;margin:8px 0}
+.lesson .hero-face{width:92px;margin:auto}
+.lesson .diagram{max-width:230px;margin:12px auto;background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px}
+.lesson .diagram svg{width:100%;height:auto}
+.lesson .lesson-word{display:flex;justify-content:center;align-items:center;gap:12px;font-size:2rem;font-weight:800;color:var(--green)}
+.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.diagram-pick{background:white;border:2px solid var(--line);border-radius:14px;min-height:110px;padding:7px}
+.diagram-pick svg{width:100%;max-height:110px}
+.diagram-pick:active{background:#e3efda}
+.lesson .btn{width:min(100%,320px);margin-top:12px}
+.lesson .say{display:inline-grid;vertical-align:middle}
+.lesson .map{margin-top:12px}
+.lesson-feedback{min-height:2em;font-weight:700;color:var(--green)}
+.stage-tag{font-size:.94rem;font-weight:bold;color:var(--green)}
+rt{font-size:.57em;font-weight:500}
+.mimi-speech{display:flex;align-items:center;gap:14px;text-align:left;background:#f8f2e5;padding:13px;border-radius:16px;margin:12px 0}
+.mimi-speech svg{width:72px;flex-shrink:0}
+.mimi-speech p{margin:0}
+@media(min-width:900px){.play{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:auto auto 1fr}.play .panel{align-self:start}}
+@media(max-width:600px){.map{gap:3px;padding:4px}.map svg{height:49px}.top h2{font-size:1rem}.panel{font-size:1.08rem}.lesson-grid{gap:8px}.lesson .diagram{max-width:180px}}
+@media(max-height:760px) and (max-width:899px){.map svg{height:43px}.play.b .scene,.play.b.k .scene{width:100%;max-width:460px}.goal{font-size:1.05rem}}
+
+/* 2026-12-25 軽微修正: スマホ幅の見出し折り返し・ふりがな・置いた物行 */
+.top h2{white-space:nowrap;line-height:1.35}
+.top .stage-tag{white-space:nowrap}
+ruby{ruby-align:center}
+rt{line-height:1;letter-spacing:.02em}
+.map-top{line-height:1.7;padding-top:6px}
+.kept{max-height:30px;margin-bottom:8px}
+@media(max-width:600px){
+ .top{gap:5px}
+ .top h2{font-size:.92rem}
+ .top .stage-tag{font-size:.78rem}
+ .top .stamps{height:14px}
+ .top .btn.small{padding:6px 10px;min-height:40px;font-size:.8rem}
+ .map-top{font-size:.86rem}
+ .kept{max-height:24px;margin-bottom:6px}
+}
 </style>
 </head>
 <body>
@@ -261,13 +326,13 @@ var CHAPTERS=/*CHAPTERS_START*/[
 {"id":"1-3","mode":"A","object":"key","landmark":"desk","prep":"under","instruction":"Put the key under the desk.","correctText":"Put the key under the desk.","ja":"かぎを机の下に置いてね。","hint1":"目印は the desk。絵の中のどれかな？","bg":["room"],"draw":[["chair",84,222,1.2],["desk",258,218],"@0","@1","@2","@3"],"marks":[["desk",258,218]],"spots":[{"label":"いすの上","correct":false,"x":84,"y":155},{"label":"いすの下","correct":false,"x":84,"y":217},{"label":"机の下","correct":true,"x":258,"y":213},{"label":"机の上","correct":false,"x":258,"y":130}]},
 {"id":"1-4","mode":"B","object":"hat","landmark":"basket","prep":"in","question":"Where is the hat?","correctText":"It's in the basket.","ja":"ぼうしはかごの中にあるよ。","hint1":"the hat と the basket、両方をよく見てみよう。","friend":"bird","bg":["room"],"draw":[["basketBack",180,220,1.4],["obj",180,174,1.2],["basketFront",180,220,1.4]],"marks":[["basketBack",180,220,1.4]],"choices":["It's under the basket.","It's on the basket.","It's in the basket."]},
 {"id":"1-5","mode":"A","object":"cup","landmark":"box","prep":"on","instruction":"Put the cup on the box.","correctText":"Put the cup on the box.","ja":"カップを箱の上に置いてね。","hint1":"目印は the box。絵の中のどれかな？","bg":["room"],"draw":[["desk",84,210],["box",232,210],"@0","@1","@2","@3"],"marks":[["box",232,210]],"spots":[{"label":"箱の上","correct":true,"x":232,"y":144},{"label":"机の上","correct":false,"x":84,"y":122},{"label":"箱の横","correct":false,"x":326,"y":208},{"label":"机の下","correct":false,"x":84,"y":206}]},
-{"id":"1-6","mode":"B","object":"bag","landmark":"bed","prep":"under","question":"Where is the bag?","correctText":"It's under the bed.","ja":"かばんはベッドの下にあるよ。","hint1":"the bag はどこかな？ すぐ近くの物を見てみよう。","friend":"bear","bg":["room"],"draw":[["bed",86,212],["chair",203,212,0.85],["desk",294,212,0.85],["obj",86,209,0.9]],"marks":[["bed",86,212],["chair",203,212,0.85],["desk",294,212,0.85]],"choices":["It's under the bed.","It's under the chair.","It's under the desk."]}
+{"id":"1-6","mode":"B","object":"bag","landmark":"bed","prep":"under","question":"Where is the bag?","correctText":"It's under the bed.","ja":"かばんはベッドの下にあるよ。","hint1":"the bag はどこかな？ すぐ近くの物を見てみよう。","friend":"bear","bg":["room"],"draw":[["bed",86,212],["chair",203,212,0.85],["desk",294,212,0.85],["obj",86,209,0.9]],"marks":[["bed",86,212],["chair",203,212,0.85],["desk",294,212,0.85]],"choices":["It's on the bed.","It's under the bed.","It's on the chair."]}
 ]},
 {"no":2,"title":"庭で","core":true,"goal":"庭に出たよ。物のそばを表す by もさがして、庭の地図に色をつけよう。","clear":"庭の地図にも、色がついたね！","questions":[
 {"id":"2-1","mode":"A","object":"bag","landmark":"tree","prep":"by","instruction":"Put the bag by the tree.","correctText":"Put the bag by the tree.","ja":"かばんを木のそばに置いてね。","hint1":"目印は the tree。絵の中のどれかな？","bg":["yard",140],"draw":[["tree",88,210,0.9],["bench",256,210,0.8],"@0","@1","@2","@3"],"marks":[["tree",88,210,0.9]],"spots":[{"label":"ベンチの上","correct":false,"x":256,"y":165},{"label":"木の右","correct":true,"x":150,"y":209},{"label":"ベンチの横","correct":false,"x":334,"y":209},{"label":"木の左","correct":true,"x":28,"y":209}]},
 {"id":"2-2","mode":"B","object":"cat","landmark":"bench","prep":"by","question":"Where is the cat?","correctText":"It's by the bench.","ja":"ねこはベンチのそばにいるよ。","hint1":"the cat と the bench、両方をよく見てみよう。","friend":"bear","bg":["yard",140],"draw":[["bench",140,212,1.1],["obj",242,209]],"marks":[["bench",140,212,1.1]],"choices":["It's by the bench.","It's on the bench.","It's under the bench."]},
 {"id":"2-3","mode":"A","object":"apple","landmark":"bench","prep":"under","instruction":"Put the apple under the bench.","correctText":"Put the apple under the bench.","ja":"りんごをベンチの下に置いてね。","hint1":"目印は the bench。絵の中のどれかな？","bg":["yard",140],"draw":[["bench",84,212,1.1],["table",258,214],"@0","@1","@2","@3"],"marks":[["bench",84,212,1.1]],"spots":[{"label":"ベンチの下","correct":true,"x":84,"y":210},{"label":"テーブルの下","correct":false,"x":258,"y":211},{"label":"ベンチの上","correct":false,"x":84,"y":150},{"label":"テーブルの上","correct":false,"x":258,"y":134}]},
-{"id":"2-4","mode":"B","object":"ball","landmark":"tree","prep":"by","question":"Where is the ball?","correctText":"It's by the tree.","ja":"ボールは木のそばにあるよ。","hint1":"the ball はどこかな？ すぐ近くの物を見てみよう。","friend":"squirrel","bg":["yard",140],"draw":[["tree",96,210,0.9],["box",190,210,0.8],["bench",296,210,0.9],["obj",34,208]],"marks":[["tree",96,210,0.9],["box",190,210,0.8],["bench",296,210,0.9]],"choices":["It's by the box.","It's by the tree.","It's by the bench."]},
+{"id":"2-4","mode":"B","object":"ball","landmark":"tree","prep":"by","question":"Where is the ball?","correctText":"It's by the tree.","ja":"ボールは木のそばにあるよ。","hint1":"the ball はどこかな？ すぐ近くの物を見てみよう。","friend":"squirrel","bg":["yard",140],"draw":[["tree",96,210,0.9],["box",190,210,0.8],["bench",296,210,0.9],["obj",34,208]],"marks":[["tree",96,210,0.9],["box",190,210,0.8],["bench",296,210,0.9]],"choices":["It's in the box.","It's by the tree.","It's on the bench."]},
 {"id":"2-5","mode":"A","object":"hat","landmark":"box","prep":"by","instruction":"Put the hat by the box.","correctText":"Put the hat by the box.","ja":"ぼうしを箱のそばに置いてね。","hint1":"目印は the box。絵の中のどれかな？","bg":["yard",140],"draw":[["bench",124,210,0.85],["box",238,210,0.9],"@0","@1","@2","@3"],"marks":[["box",238,210,0.9]],"spots":[{"label":"ベンチの横","correct":false,"x":36,"y":209},{"label":"箱の上","correct":false,"x":238,"y":151},{"label":"ベンチの上","correct":false,"x":124,"y":162},{"label":"箱の横","correct":true,"x":320,"y":209}]},
 {"id":"2-6","mode":"B","object":"cup","landmark":"box","prep":"in","question":"Where is the cup?","correctText":"It's in the box.","ja":"カップは箱の中にあるよ。","hint1":"the cup と the box、両方をよく見てみよう。","friend":"bird","bg":["yard",140],"draw":[["openboxBack",180,222,1.4],["obj",180,210,1.2],["openboxFront",180,222,1.4]],"marks":[["openboxBack",180,222,1.4]],"choices":["It's on the box.","It's by the box.","It's under the box.","It's in the box."]}
 ]},
@@ -275,7 +340,7 @@ var CHAPTERS=/*CHAPTERS_START*/[
 {"id":"3-1","mode":"A","object":"apple","landmark":"basket","prep":"in","instruction":"Put the apple in the basket.","correctText":"Put the apple in the basket.","ja":"りんごをかごの中に入れてね。","hint1":"目印は the basket。絵の中のどれかな？","bg":["room"],"draw":[["basketBack",116,212,0.9],["openboxBack",238,210,0.9],"@0","@1",["basketFront",116,212,0.9],["openboxFront",238,210,0.9],"@2","@3"],"marks":[["basketBack",116,212,0.9]],"spots":[{"label":"箱の中","correct":false,"x":238,"y":202},{"label":"かごの中","correct":true,"x":116,"y":192},{"label":"かごの横","correct":false,"x":34,"y":210},{"label":"箱の横","correct":false,"x":326,"y":208}]},
 {"id":"3-2","mode":"B","object":"cat","landmark":"table","prep":"under","question":"Where is the cat?","correctText":"It's under the table.","ja":"ねこはテーブルの下にいるよ。","hint1":"the cat と the table、両方をよく見てみよう。","friend":"squirrel","bg":["room"],"draw":[["table",180,226,1.3],["obj",180,222,1.2]],"marks":[["table",180,226,1.3]],"choices":["It's by the table.","It's on the table.","It's under the table."]},
 {"id":"3-3","mode":"A","object":"book","landmark":"table","prep":"on","instruction":"Put the book on the table.","correctText":"Put the book on the table.","ja":"本をテーブルの上に置いてね。","hint1":"目印は the table。絵の中のどれかな？","bg":["room"],"draw":[["table",102,218],["chair",270,222,1.2],"@0","@1","@2","@3"],"marks":[["table",102,218]],"spots":[{"label":"いすの下","correct":false,"x":270,"y":218},{"label":"テーブルの下","correct":false,"x":102,"y":214},{"label":"いすの上","correct":false,"x":270,"y":155},{"label":"テーブルの上","correct":true,"x":102,"y":138}]},
-{"id":"3-4","mode":"B","object":"ball","landmark":"door","prep":"by","question":"Where is the ball?","correctText":"It's by the door.","ja":"ボールはドアのそばにあるよ。","hint1":"the ball はどこかな？ すぐ近くの物を見てみよう。","friend":"bear","bg":["room"],"draw":[["door",96,146],["chair",192,206,0.95],["desk",292,212,0.95],["obj",42,156]],"marks":[["door",96,146],["chair",192,206,0.95],["desk",292,212,0.95]],"choices":["It's by the door.","It's by the desk.","It's by the chair."]},
+{"id":"3-4","mode":"B","object":"ball","landmark":"door","prep":"by","question":"Where is the ball?","correctText":"It's by the door.","ja":"ボールはドアのそばにあるよ。","hint1":"the ball はどこかな？ すぐ近くの物を見てみよう。","friend":"bear","bg":["room"],"draw":[["door",96,146],["chair",192,206,0.95],["desk",292,212,0.95],["obj",42,156]],"marks":[["door",96,146],["chair",192,206,0.95],["desk",292,212,0.95]],"choices":["It's under the desk.","It's by the door.","It's on the chair."]},
 {"id":"3-5","mode":"A","object":"key","landmark":"chair","prep":"by","instruction":"Put the key by the chair.","correctText":"Put the key by the chair.","ja":"かぎをいすのそばに置いてね。","hint1":"目印は the chair。絵の中のどれかな？","bg":["room"],"draw":[["box",124,212,0.9],["chair",228,214,1.1],"@0","@1","@2","@3"],"marks":[["chair",228,214,1.1]],"spots":[{"label":"箱の上","correct":false,"x":124,"y":152},{"label":"いすの上","correct":false,"x":228,"y":151},{"label":"いすの横","correct":true,"x":312,"y":212},{"label":"箱の横","correct":false,"x":40,"y":210}]},
 {"id":"3-6","mode":"B","object":"hat","landmark":"box","prep":"on","question":"Where is the hat?","correctText":"It's on the box.","ja":"ぼうしは箱の上にあるよ。","hint1":"the hat と the box、両方をよく見てみよう。","friend":"bird","bg":["room"],"draw":[["box",180,224,1.4],["obj",180,132,1.3]],"marks":[["box",180,224,1.4]],"choices":["It's in the box.","It's on the box.","It's by the box.","It's under the box."]}
 ]},
@@ -283,17 +348,17 @@ var CHAPTERS=/*CHAPTERS_START*/[
 {"id":"4-1","mode":"A","object":"book","landmark":"shelf","prep":"in front of","instruction":"Put the book in front of the shelf.","correctText":"Put the book in front of the shelf.","ja":"本をたなの前に置いてね。","hint1":"目印は the shelf。絵の中のどれかな？","bg":["room"],"draw":[["shelf",114,196,0.95],["box",250,196],"@0","@1","@2","@3"],"marks":[["shelf",114,196,0.95]],"spots":[{"label":"箱の前","correct":false,"x":250,"y":224},{"label":"たなのとなり","correct":false,"x":30,"y":194},{"label":"箱のとなり","correct":false,"x":328,"y":194},{"label":"たなの前","correct":true,"x":114,"y":224}]},
 {"id":"4-2","mode":"B","object":"ball","landmark":"box","prep":"next to","question":"Where is the ball?","correctText":"It's next to the box.","ja":"ボールは箱のとなりにあるよ。","hint1":"the ball と the box、両方をよく見てみよう。","friend":"squirrel","bg":["room"],"draw":[["box",140,214,1.2],["obj",228,212,1.1]],"marks":[["box",140,214,1.2]],"choices":["It's in front of the box.","It's on the box.","It's next to the box.","It's under the box."]},
 {"id":"4-3","mode":"A","object":"bag","landmark":"bench","prep":"next to","instruction":"Put the bag next to the bench.","correctText":"Put the bag next to the bench.","ja":"かばんをベンチのとなりに置いてね。","hint1":"目印は the bench。絵の中のどれかな？","bg":["yard",140],"draw":[["box",110,210,0.9],["bench",232,210,0.9],"@0","@1","@2","@3"],"marks":[["bench",232,210,0.9]],"spots":[{"label":"ベンチの上","correct":false,"x":232,"y":159},{"label":"箱のとなり","correct":false,"x":32,"y":209},{"label":"ベンチのとなり","correct":true,"x":322,"y":209},{"label":"箱の上","correct":false,"x":110,"y":151}]},
-{"id":"4-4","mode":"B","object":"cat","landmark":"shelf","prep":"in front of","question":"Where is the cat?","correctText":"It's in front of the shelf.","ja":"ねこはたなの前にいるよ。","hint1":"the cat はどこかな？ すぐ近くの物を見てみよう。","friend":"bear","bg":["room"],"draw":[["door",42,146],["shelf",160,186],["box",290,196,0.95],["obj",160,226]],"marks":[["door",42,146],["shelf",160,186],["box",290,196,0.95]],"choices":["It's in front of the box.","It's in front of the shelf.","It's in front of the door."]},
+{"id":"4-4","mode":"B","object":"cat","landmark":"shelf","prep":"in front of","question":"Where is the cat?","correctText":"It's in front of the shelf.","ja":"ねこはたなの前にいるよ。","hint1":"the cat はどこかな？ すぐ近くの物を見てみよう。","friend":"bear","bg":["room"],"draw":[["door",42,146],["shelf",160,186],["box",290,196,0.95],["obj",160,226]],"marks":[["door",42,146],["shelf",160,186],["box",290,196,0.95]],"choices":["It's on the shelf.","It's in front of the shelf.","It's next to the door."]},
 {"id":"4-5","mode":"A","object":"cup","landmark":"box","prep":"in front of","instruction":"Put the cup in front of the box.","correctText":"Put the cup in front of the box.","ja":"カップを箱の前に置いてね。","hint1":"目印は the box。絵の中のどれかな？","bg":["room"],"draw":[["shelf",100,194],["box",262,196,1.1],"@0","@1","@2","@3"],"marks":[["box",262,196,1.1]],"spots":[{"label":"箱の前","correct":true,"x":262,"y":224},{"label":"たなの上","correct":false,"x":100,"y":106},{"label":"たなの前","correct":false,"x":100,"y":224},{"label":"箱の上","correct":false,"x":262,"y":123}]},
-{"id":"4-6","mode":"B","object":"hat","landmark":"bench","prep":"next to","question":"Where is the hat?","correctText":"It's next to the bench.","ja":"ぼうしはベンチのとなりにあるよ。","hint1":"the hat はどこかな？ すぐ近くの物を見てみよう。","friend":"bird","bg":["yard",140],"draw":[["bench",132,210,0.85],["tree",232,210,0.9],["box",314,210,0.75],["obj",38,209]],"marks":[["bench",132,210,0.85],["tree",232,210,0.9],["box",314,210,0.75]],"choices":["It's next to the bench.","It's next to the box.","It's next to the tree."]}
+{"id":"4-6","mode":"B","object":"hat","landmark":"bench","prep":"next to","question":"Where is the hat?","correctText":"It's next to the bench.","ja":"ぼうしはベンチのとなりにあるよ。","hint1":"the hat はどこかな？ すぐ近くの物を見てみよう。","friend":"bird","bg":["yard",140],"draw":[["bench",132,210,0.85],["tree",232,210,0.9],["box",314,210,0.75],["obj",38,209]],"marks":[["bench",132,210,0.85],["tree",232,210,0.9],["box",314,210,0.75]],"choices":["It's next to the bench.","It's on the bench.","It's under the bench."]}
 ]},
 {"no":5,"title":"はってん2","core":false,"goal":"新しい言い方だよ。behind は「後ろ」、between A and B は「AとBの間」。","clear":"「後ろ」と「間」も、地図にふえたよ！","questions":[
 {"id":"5-1","mode":"A","object":"cup","landmark":"box","prep":"behind","instruction":"Put the cup behind the box.","correctText":"Put the cup behind the box.","ja":"カップを箱の後ろに置いてね。","hint1":"目印は the box。絵の中のどれかな？","bg":["room"],"draw":["@0","@1",["box",96,206],["shelf",256,206,0.9],"@2","@3"],"marks":[["box",96,206]],"spots":[{"label":"たなの後ろ","correct":false,"x":256,"y":142,"cy":106},{"label":"箱の後ろ","correct":true,"x":96,"y":146,"cy":112},{"label":"箱の前","correct":false,"x":96,"y":244},{"label":"たなの前","correct":false,"x":256,"y":244}]},
 {"id":"5-2","mode":"B","object":"apple","landmark":"box","prep":"behind","question":"Where is the apple?","correctText":"It's behind the box.","ja":"りんごは箱の後ろにあるよ。","hint1":"the apple と the box、両方をよく見てみよう。","friend":"bird","bg":["room"],"draw":[["obj",180,162,1.4],["box",180,224,1.2]],"marks":[["box",180,224,1.2]],"choices":["It's under the box.","It's next to the box.","It's in front of the box.","It's behind the box."]},
 {"id":"5-3","mode":"A","object":"ball","landmark":"tree and bench","prep":"between","instruction":"Put the ball between the tree and the bench.","correctText":"Put the ball between the tree and the bench.","ja":"ボールを木とベンチの間に置いてね。","hint1":"目印は the tree と the bench の2つ。どこにあるかな？","bg":["yard",108],"draw":[["tree",44,150,0.9],["bench",180,150,0.8],"@0","@1",["box",190,246,0.6],["basketBack",315,246,0.7],["basketFront",315,246,0.7],"@2","@3"],"marks":[["tree",44,150,0.9],["bench",180,150,0.8]],"spots":[{"label":"ベンチの上","correct":false,"x":180,"y":105},{"label":"木とベンチの間","correct":true,"x":105,"y":149},{"label":"箱とかごの間","correct":false,"x":247,"y":245},{"label":"箱の上","correct":false,"x":190,"y":206}]},
-{"id":"5-4","mode":"B","object":"cat","landmark":"shelf and chair","prep":"between","question":"Where is the cat?","correctText":"It's between the shelf and the chair.","ja":"ねこはたなといすの間にいるよ。","hint1":"the cat と、まわりの物を全部見てみよう。","friend":"squirrel","bg":["room"],"draw":[["shelf",66,162,0.9],["chair",290,162],["obj",178,160],["box",178,254,0.65]],"marks":[["shelf",66,162,0.9],["chair",290,162],["box",178,254,0.65]],"choices":["It's between the chair and the box.","It's between the shelf and the chair.","It's between the shelf and the box."]},
+{"id":"5-4","mode":"B","object":"cat","landmark":"shelf and chair","prep":"between","question":"Where is the cat?","correctText":"It's between the shelf and the chair.","ja":"ねこはたなといすの間にいるよ。","hint1":"the cat と、まわりの物を全部見てみよう。","friend":"squirrel","bg":["room"],"draw":[["shelf",66,162,0.9],["chair",290,162],["obj",178,160],["box",178,254,0.65]],"marks":[["shelf",66,162,0.9],["chair",290,162],["box",178,254,0.65]],"choices":["It's behind the shelf.","It's between the shelf and the chair.","It's on the box."]},
 {"id":"5-5","mode":"A","object":"book","landmark":"shelf","prep":"behind","instruction":"Put the book behind the shelf.","correctText":"Put the book behind the shelf.","ja":"本をたなの後ろに置いてね。","hint1":"目印は the shelf。絵の中のどれかな？","bg":["room"],"draw":["@0","@3",["box",114,206],["shelf",250,206,0.9],"@1","@2"],"marks":[["shelf",250,206,0.9]],"spots":[{"label":"箱の後ろ","correct":false,"x":114,"y":146,"cy":112},{"label":"たなのとなり","correct":false,"x":334,"y":204},{"label":"箱のとなり","correct":false,"x":34,"y":204},{"label":"たなの後ろ","correct":true,"x":250,"y":142,"cy":106}]},
-{"id":"5-6","mode":"B","object":"bag","landmark":"desk and bed","prep":"between","question":"Where is the bag?","correctText":"It's between the desk and the bed.","ja":"かばんは机とベッドの間にあるよ。","hint1":"the bag と、まわりの物を全部見てみよう。","friend":"bear","bg":["room"],"draw":[["desk",64,166,0.8],["bed",288,166,0.8],["obj",172,164],["chair",172,254,0.75]],"marks":[["desk",64,166,0.8],["bed",288,166,0.8],["chair",172,254,0.75]],"choices":["It's between the desk and the bed.","It's between the desk and the chair.","It's between the chair and the bed."]}
+{"id":"5-6","mode":"B","object":"bag","landmark":"desk and bed","prep":"between","question":"Where is the bag?","correctText":"It's between the desk and the bed.","ja":"かばんは机とベッドの間にあるよ。","hint1":"the bag と、まわりの物を全部見てみよう。","friend":"bear","bg":["room"],"draw":[["desk",64,166,0.8],["bed",288,166,0.8],["obj",172,164],["chair",172,254,0.75]],"marks":[["desk",64,166,0.8],["bed",288,166,0.8],["chair",172,254,0.75]],"choices":["It's between the desk and the bed.","It's under the desk.","It's on the chair."]}
 ]},
 {"no":6,"title":"みんなの木","core":false,"keep":true,"goal":"これまでに置いた物が、地図にのこっているよ。みんなの木をめざそう。","clear":"みんなの木まで、色がついたね！",
 "parts":{
@@ -304,9 +369,9 @@ var CHAPTERS=/*CHAPTERS_START*/[
 {"id":"6-1","mode":"A","object":"hat","landmark":"box","prep":"in","instruction":"Put the hat in the box.","correctText":"Put the hat in the box.","ja":"ぼうしを箱の中に入れてね。","hint1":"目印は the box。絵の中のどれかな？","bg":["yard",140],"draw":[["openboxBack",128,210,0.9],["basketBack",236,212,0.85],"@0","@1",["openboxFront",128,210,0.9],["basketFront",236,212,0.85],"@2","@3"],"marks":[["openboxBack",128,210,0.9]],"spots":[{"label":"箱の中","correct":true,"x":128,"y":202},{"label":"かごの中","correct":false,"x":236,"y":188},{"label":"かごのとなり","correct":false,"x":322,"y":210},{"label":"箱のとなり","correct":false,"x":36,"y":209}]},
 {"id":"6-2","mode":"B","object":"cat","landmark":"box","prep":"in front of","question":"Where is the cat?","correctText":"It's in front of the box.","ja":"ねこは箱の前にいるよ。","hint1":"the cat と the box、両方をよく見てみよう。","friend":"bear","bg":["yard",120],"draw":[["box",180,205,1.4],["obj",180,236]],"marks":[["box",180,205,1.4]],"choices":["It's behind the box.","It's in front of the box.","It's next to the box.","It's on the box."]},
 {"id":"6-3","mode":"A","object":"apple","landmark":"box and basket","prep":"between","instruction":"Put the apple between the box and the basket.","correctText":"Put the apple between the box and the basket.","ja":"りんごを箱とかごの間に置いてね。","hint1":"目印は the box と the basket の2つ。どこにあるかな？","bg":["yard",108],"draw":[["tree",316,150,0.9],["bench",180,150,0.8],"@0","@1",["box",170,246,0.6],["basketBack",45,246,0.7],["basketFront",45,246,0.7],"@2","@3"],"marks":[["box",170,246,0.6],["basketBack",45,246,0.7]],"spots":[{"label":"ベンチと木の間","correct":false,"x":255,"y":149},{"label":"ベンチの上","correct":false,"x":180,"y":105},{"label":"箱の上","correct":false,"x":170,"y":206},{"label":"箱とかごの間","correct":true,"x":113,"y":245}]},
-{"id":"6-4","mode":"B","object":"bag","landmark":"box","prep":"next to","question":"Where is the bag?","correctText":"It's next to the box.","ja":"かばんは箱のとなりにあるよ。","hint1":"the bag はどこかな？ すぐ近くの物を見てみよう。","friend":"squirrel","bg":["yard",140],"draw":[["box",104,210,0.9],["tree",198,210,0.9],["bench",296,210,0.85],["obj",28,209]],"marks":[["box",104,210,0.9],["tree",198,210,0.9],["bench",296,210,0.85]],"choices":["It's next to the tree.","It's next to the bench.","It's next to the box."]},
+{"id":"6-4","mode":"B","object":"bag","landmark":"box","prep":"next to","question":"Where is the bag?","correctText":"It's next to the box.","ja":"かばんは箱のとなりにあるよ。","hint1":"the bag はどこかな？ すぐ近くの物を見てみよう。","friend":"squirrel","bg":["yard",140],"draw":[["box",104,210,0.9],["tree",198,210,0.9],["bench",296,210,0.85],["obj",28,209]],"marks":[["box",104,210,0.9],["tree",198,210,0.9],["bench",296,210,0.85]],"choices":["It's behind the box.","It's in front of the box.","It's next to the box."]},
 {"id":"6-5","mode":"A","object":"cup","landmark":"box","prep":"behind","instruction":"Put the cup behind the box.","correctText":"Put the cup behind the box.","ja":"カップを箱の後ろに置いてね。","hint1":"目印は the box。絵の中のどれかな？","bg":["room"],"draw":["@1","@2",["shelf",118,206,0.9],["box",242,206],"@0","@3"],"marks":[["box",242,206]],"spots":[{"label":"たなのとなり","correct":false,"x":30,"y":204},{"label":"たなの後ろ","correct":false,"x":118,"y":142,"cy":106},{"label":"箱の後ろ","correct":true,"x":242,"y":146,"cy":112},{"label":"箱のとなり","correct":false,"x":324,"y":204}]},
-{"id":"6-6","mode":"B","object":"treasure box","art":"chest","landmark":"big tree","prep":"under","question":"Where is the treasure box?","correctText":"It's under the big tree.","ja":"宝箱は大きな木の下にあるよ。","hint1":"the treasure box はどこかな？ すぐ近くの物を見てみよう。","friend":"bird","bg":["yard",120],"draw":[["bench",68,160,0.9],["table",72,250,0.85],["bigtree",250,240,0.8],["obj",312,242,0.75]],"marks":[["bench",68,160,0.9],["table",72,250,0.85],["bigtree",250,240,0.8]],"choices":["It's under the big bench.","It's under the big table.","It's under the big tree."]}
+{"id":"6-6","mode":"B","object":"treasure box","art":"chest","landmark":"big tree","prep":"under","question":"Where is the treasure box?","correctText":"It's under the big tree.","ja":"宝箱は大きな木の下にあるよ。","hint1":"the treasure box はどこかな？ すぐ近くの物を見てみよう。","friend":"bird","bg":["yard",120],"draw":[["bench",68,160,0.9],["table",72,250,0.85],["bigtree",250,240,0.8],["obj",312,242,0.75]],"marks":[["bench",68,160,0.9],["table",72,250,0.85],["bigtree",250,240,0.8]],"choices":["It's on the big bench.","It's on the big table.","It's under the big tree."]}
 ],
 "ending":{"title":"地図が完成したよ！","text":"宝箱の中には、みんなで作った地図の絵が入っていたよ。<br>ミミ「いっしょに さがしてくれて、ありがとう！」","alt":"開いた宝箱と、ミミと友だち","svg":"<rect width='360' height='230' rx='16' fill='#d8effa'/><path d='M0 160Q90 130 180 158T360 150V214Q360 230 344 230H16Q0 230 0 214Z' fill='#a9d392'/><g {S}><path class='lid' d='M120 132V120Q120 96 144 96H216Q240 96 240 120V132Z' fill='#cd8b4a'/></g><rect x='124' y='126' width='112' height='16' fill='#6e4724'/><g class='rise'><g {S}><path d='M138 78L166 70L194 78L222 70V126L194 134L166 126L138 134Z' fill='#fff6dc'/><path d='M166 70V126M194 78V134'/><path d='M148 118Q164 92 182 106T213 86' fill='none' stroke-dasharray='5 5'/></g><g fill='#f6c231'><circle cx='110' cy='70' r='5'/><circle cx='250' cy='66' r='5'/><circle cx='180' cy='46' r='6'/></g></g><g {S}><rect x='120' y='138' width='120' height='56' rx='4' fill='#b9783c'/><rect x='170' y='134' width='20' height='20' rx='3' fill='#f6d264'/></g><path d='M138 139V193M222 139V193' stroke='#f0c04a' stroke-width='7'/><g transform='translate(22 128)'>{mimi}</g><g transform='translate(66 158)'>{squirrel}</g><g transform='translate(244 158)'>{bird}</g><g transform='translate(288 128)'>{bear}</g>"}}
 ]/*CHAPTERS_END*/;
@@ -328,10 +393,26 @@ function objKey(q){return q.art||q.object;}
    読みこみ直しや再挑戦で 1 に変えることはできない。 */
 var KEY='mimi-kakurenbo-full-v1',mem=null,noStore=false;
 function clean(o){
-  if(!o||typeof o!=='object'||!Number.isInteger(o.next)||o.next<0||o.next>Q.length)return {next:0,first:''};
+  if(!o||typeof o!=='object'||!Number.isInteger(o.next)||o.next<0||o.next>Q.length)o={next:0,first:''};
   var f=typeof o.first==='string'&&/^[01]*$/.test(o.first)?o.first:'';
   if(f.length<o.next)f=(f+new Array(Q.length+1).join('0')).slice(0,o.next);
-  return {next:o.next,first:f.slice(0,Math.min(o.next+1,Q.length))};
+  var legacy=o.v!==2, past=Q.slice(0,o.next);
+  var nums=function(a){return Array.isArray(a)?a.filter(function(x){return Number.isInteger(x)&&CHAPTERS.some(function(c){return c.no===x;});}):[];};
+  var learned=Array.isArray(o.learned)?o.learned.filter(function(p){return PREP_KEYS.indexOf(p)>=0;}):[];
+  if(legacy)past.forEach(function(q){if(learned.indexOf(q.prep)<0)learned.push(q.prep);});
+  var reviewed=legacy?CHAPTERS.filter(function(c){return o.next>=c.start+c.questions.length;}).map(function(c){return c.no;}):nums(o.reviewed);
+  var introduced=legacy?CHAPTERS.filter(function(c){return o.next>c.start;}).map(function(c){return c.no;}):nums(o.introduced);
+  var errors={};
+  if(o.errors&&typeof o.errors==='object')Object.keys(o.errors).forEach(function(k){
+    var n=Number(k),v=o.errors[k];
+    if(Number.isInteger(n)&&n>=0&&n<Q.length&&v&&Array.isArray(v.attempts))
+      errors[n]={prep:Q[n].prep,landmark:Q[n].landmark,attempts:v.attempts.filter(function(a){return typeof a==='string';}).slice(0,12)};
+  });
+  var review={};
+  if(o.review&&typeof o.review==='object')CHAPTERS.forEach(function(c){
+    var a=o.review[c.no];if(Array.isArray(a))review[c.no]=a.filter(function(n){return Number.isInteger(n)&&n>=c.start&&n<c.start+c.questions.length;});
+  });
+  return {v:2,next:o.next,first:f.slice(0,Math.min(o.next+1,Q.length)),learned:learned,introduced:introduced,reviewed:reviewed,errors:errors,review:review,pending:o.pending===o.next&&o.next<Q.length?o.next:null};
 }
 function load(){
   var o=mem;
@@ -339,7 +420,7 @@ function load(){
   return clean(o);
 }
 function save(o){
-  mem=o;
+  o=clean(o);mem=o;
   try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){noStore=true;}
 }
 /* 問題 n の1回目の結果。もう記録があれば何もしない */
@@ -352,7 +433,7 @@ function mark(n,ok){
 function advance(n){
   var s=load();
   if(s.next!==n||s.first.length!==n+1)return;
-  s.next=n+1;save(s);
+  s.next=n+1;s.pending=null;save(s);
 }
 
 /* ========== 読み上げ ========== */
@@ -367,7 +448,7 @@ function refreshVoice(){
   paintVoice();
 }
 function paintVoice(){
-  document.querySelectorAll('.say').forEach(function(b){b.disabled=voiceState!=='ok';});
+  document.querySelectorAll('.say,.chunk').forEach(function(b){b.disabled=voiceState!=='ok';});
   var n=document.querySelector('.novoice');if(n)n.hidden=voiceState!=='none';
 }
 function speak(t){
@@ -408,13 +489,13 @@ function once(fn){var used=false;return function(){if(used)return;used=true;fn()
 function arm(){
   var bs=Array.prototype.slice.call(app.querySelectorAll('button:not(.say)'));
   bs.forEach(function(b){b.disabled=true;});
-  timer=setTimeout(function(){bs.forEach(function(b){b.disabled=false;});},300);
+  timer=setTimeout(function(){bs.forEach(function(b){b.disabled=false;});},420);
 }
 
 function fit(k,w,h){return Math.round(Math.min(w/P[k].w,h/P[k].h)*100)/100;}
 /* 章の中の進みぐあい: 1問ごとに物の絵へ色がつく */
 function mapHtml(c,done){
-  return '<ol class="map" aria-label="'+c.no+'章の地図">'+c.questions.map(function(q,i){
+  return '<div class="map-top"><span><ruby>地図<rt>ちず</rt></ruby></span><span>'+Math.max(0,Math.min(c.questions.length,done-c.start))+' / '+c.questions.length+'</span></div><ol class="map" aria-label="'+c.no+'章の地図">'+c.questions.map(function(q,i){
     var n=c.start+i,full=done>n,k=objKey(q);
     return '<li class="'+(full?'full':'')+(done===n?' now':'')+'"><svg viewBox="0 0 80 50" aria-hidden="true">'+
       '<path d="M0 44Q20 36 40 44T80 44" fill="none" stroke="#b9a88c" stroke-width="2" stroke-dasharray="5 4"/>'+
@@ -454,12 +535,12 @@ function keptHtml(c){
 }
 
 function title(){
-  var s=load(),n=s.next,all=n>=Q.length;
+  var s=load(),n=s.next,all=n>=Q.length,started=n>0||s.first.length>0||s.introduced.length>0;
   show('<section class="title"><h1>ミミの<br>かくれんぼ地図</h1>'+HERO+'<div class="row">'+
-    (n>0?'<button class="btn" id="cont">'+(all?'地図を見る':'つづきから')+'</button><button class="btn sub" id="start">はじめから</button>':'<button class="btn" id="start">はじめる</button>')+
+    (started?'<button class="btn" id="cont">'+(all&&!boundaryReview(n)?'地図を見る':'つづきから')+'</button><button class="btn sub" id="start">はじめから</button>':'<button class="btn" id="start">はじめる</button>')+
     '</div><button class="btn small" id="teach">先生へ</button><p class="author">Anzu_Lab</p></section>');
-  on('#cont',once(function(){all?ending():play(n);}));
-  on('#start',once(function(){n>0?restart():play(0);}));
+  on('#cont',once(function(){route(n);}));
+  on('#start',once(function(){started?restart():route(0);}));
   on('#teach',once(teacher));
 }
 
@@ -467,7 +548,7 @@ function restart(){
   show('<section class="title"><h2 tabindex="-1" style="margin:0">はじめから あそぶ？</h2><p>地図をまっさらにもどして、1章から始めるよ。</p><div class="row">'+
     '<button class="btn" id="back">タイトルへもどる</button><button class="btn sub" id="restart">1章から始める</button></div></section>');
   on('#back',once(title));
-  on('#restart',once(function(){save({next:0,first:''});play(0);}));
+  on('#restart',once(function(){save({v:2,next:0,first:''});route(0);}));
   app.querySelector('h2').focus();
 }
 
@@ -480,6 +561,12 @@ function recordHtml(){
   }).join('')+'</ul>';
 }
 
+function errorRecordHtml(){
+  var s=load(),ns=Object.keys(s.errors).map(Number).sort(function(a,b){return a-b;});
+  return ns.length?'<h3>見直した位置表現・目印</h3><ul>'+ns.map(function(n){
+    var e=s.errors[n];return '<li>'+Q[n].id+'：'+e.prep+' / '+e.landmark+'</li>';
+  }).join('')+'</ul>':'';
+}
 function teacher(){
   show('<section class="teacher"><h2 tabindex="-1">先生へ</h2><ul>'+
     '<li>小学5〜6年生の外国語で、英語の位置の表し方を練習する教材です。全6章・36問。6年生は復習・発展としてお使いください。</li>'+
@@ -488,11 +575,11 @@ function teacher(){
     '<li>by と next to は、場面によってはどちらも正しい言い方です。そのため、この2つを同じ問題で選ばせることはしていません。</li>'+
     '<li>この教材の絵では、in front of を手前、behind を奥にかいています。実際には、物の向きや見る人の位置で変わることがあります。</li>'+
     '<li>道案内の表現は扱いません。Put the X ... は、遊び方を伝えるための指示文です。</li>'+
-    '<li>点数や時間制限はありません。まちがえるとヒントが出ます（3択は1回目から図つき、4択は2段階）。3回まちがえたときは、答えを見て進めます。</li>'+
+    '<li>点数や時間制限はありません。まちがえるとヒントが出ます（3択は1回目から図つき、4択は2段階）。誤答後は別の配置・物などで確認し、自力で正解すると地図に色がつきます。章末は誤答した表現・目印をもとに短い復習をします。</li>'+
     '<li>英語の読み上げは、端末に入っている英語の音声を使います。音声がない端末では、英文を読んで遊べます。</li>'+
     '<li>進み具合と下の記録は、この端末のブラウザの中だけに保存します。「はじめから」を選ぶと消えます。</li>'+
     '<li>HTMLは自由に改変OK・商用不可です。</li>'+
-    '</ul><h3>この端末の記録</h3>'+recordHtml()+'<p>作者：Anzu_Lab</p><button class="btn" id="back">タイトルへ</button></section>');
+    '</ul><h3>この端末の記録</h3>'+recordHtml()+errorRecordHtml()+'<p>作者：Anzu_Lab</p><button class="btn" id="back">タイトルへ</button></section>');
   on('#back',once(title));
   app.querySelector('h2').focus();
 }
@@ -502,72 +589,222 @@ function sceneSvg(q){
   q.draw.forEach(function(d){
     if(typeof d==='string'&&d.charAt(0)==='@'){
       var i=+d.slice(1),p=q.spots[i];
-      s+='<g transform="translate('+p.x+' '+p.y+')"><g class="ghost" data-g="'+i+'">'+spotArt(objKey(q),false)+'</g></g>';
+      s+='<g transform="translate('+p.x+' '+p.y+')"><g class="ghost" data-g="'+i+'">'+variantSpot(q,false)+'</g></g>';
     }else{
-      var key=d[0]==='obj'?objKey(q):d[0],sc=d[3]||1,pt=P[key];
+      var key=d[0]==='obj'?objKey(q):d[0],sc=d[3]||1,pt=P[key];if(d[0]==='obj'&&q.originalArt)sc*=Math.min(P[q.originalArt].w/pt.w,P[q.originalArt].h/pt.h);
       if(!/Front$/.test(key))s+='<g transform="translate('+d[1]+' '+d[2]+')">'+shadow(pt.w*sc*(pt.sh||0.52))+'</g>';
       s+=put(key,d[1],d[2],sc);
     }
   });
-  return '<svg viewBox="0 0 360 260" role="img" aria-label="'+(q.mode==='A'?'物を置く場面の絵':'物の場所をたずねる場面の絵')+'">'+BG[q.bg[0]](q.bg[1])+s+'<g id="glow"></g></svg>';
+  return '<svg viewBox="0 0 360 260" role="img" aria-label="'+(q.mode==='A'?'物を置く場面の絵':'物の場所をたずねる場面の絵')+'">'+'<g opacity=".42">'+BG[q.bg[0]](q.bg[1])+'</g>'+s+'<g id="glow"></g></svg>';
 }
 
-function play(n){
-  var q=Q[n],c=q.chap,A=q.mode==='A',text=A?q.instruction:q.question;
-  show('<div class="top"><h2>'+c.no+'章 '+c.title+'</h2>'+stampsHtml(n)+'<button class="btn small" id="home">タイトルへ</button></div>'+
-    (n===c.start?'<p class="goal">'+c.goal+'</p>':'')+
-    '<div id="map">'+mapHtml(c,n)+'</div>'+(c.keep?keptHtml(c):'')+
-    '<section class="play'+(A?'':' b')+(c.keep?' k':'')+'"><div class="ask"><div class="face">'+face(A?'mimi':q.friend)+'</div><div class="bubble"><p class="en" lang="en" id="text" tabindex="-1">'+text+'</p><button class="say" data-say="-1" aria-label="英文を聞く">'+SPK+'</button></div></div>'+
-    '<div class="scene">'+sceneSvg(q)+(A?q.spots.map(function(p,i){
-      var o=P[objKey(q)],w=Math.max(50,o.w+8),h=Math.max(50,o.h+4),cy=p.cy||p.y-o.h/2;
-      return '<button class="spot" data-i="'+i+'" aria-label="'+p.label+'" style="left:'+(p.x/3.6)+'%;top:'+(cy/2.6)+'%;width:'+(w/3.6)+'%;height:'+(h/2.6)+'%"></button>';
+var meanings={'in':'中に','on':'上に（ふれている）','under':'下に','by':'そばに','next to':'となりに','in front of':'前に（この絵では手前）','behind':'後ろに（この絵では奥）','between':'2つの物の間に'};
+var chapterLines=['へやの地図に色をつけよう！','庭にも手がかりがありそうだね。','宝の手がかりを集めよう！','新しい言い方で場所を伝えよう。','前と後ろ、物の間も見てみよう。','みんなの木へ、最後の手がかりを集めよう！'];
+function rubyText(t){
+  return t.replace(/地図|場所|宝|目印/g,function(w){return '<ruby>'+w+'<rt>'+({'地図':'ちず','場所':'ばしょ','宝':'たから','目印':'めじるし'}[w])+'</rt></ruby>';});
+}
+function shuffle(a){
+  a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;
+}
+function splitAnswer(q){
+  var needle=' '+q.prep+' ',s=q.correctText,i=s.indexOf(needle);
+  return i<0?[s]:[s.slice(0,i),q.prep,s.slice(i+needle.length)];
+}
+function highlighted(q){
+  var z=splitAnswer(q);return z.length===3?z[0]+' <span class="prep-highlight">'+z[1]+'</span> '+z[2]:z[0];
+}
+function bindAudio(root){
+  root.querySelectorAll('[data-utter]').forEach(function(b){b.addEventListener('click',function(){speak(b.dataset.utter);});});
+  refreshVoice();
+}
+function audioButton(t,label,cls){
+  return '<button class="'+(cls||'say')+'" data-utter="'+t.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" aria-label="'+label+'">'+(cls==='chunk'?t:SPK)+'</button>';
+}
+function boundaryReview(n){
+  var s=load();return CHAPTERS.find(function(c){return c.start+c.questions.length===n&&s.reviewed.indexOf(c.no)<0;});
+}
+function route(n,skipBoundary){
+  var pendingChapter=!skipBoundary&&boundaryReview(n);
+  if(pendingChapter){chapterReview(pendingChapter);return;}
+  if(n>=Q.length){ending();return;}
+  var q=Q[n],s=load(),c=q.chap;
+  if(s.introduced.indexOf(c.no)<0){chapterIntro(c,n);return;}
+  if(s.learned.indexOf(q.prep)<0){intro(q,n);return;}
+  if(s.pending===n){verify(n);return;}
+  play(n);
+}
+function chapterIntro(c,n){
+  show('<section class="lesson"><h2>'+c.no+'章 '+rubyText(c.title)+'</h2><div class="mimi-speech">'+face('mimi')+'<p>'+rubyText(chapterLines[c.no-1]||c.goal)+'</p></div><p class="goal">'+rubyText(c.goal)+'</p>'+mapHtml(c,n)+'<button class="btn" id="go">'+(n-c.start+1)+'問目へ</button></section>');
+  on('#go',once(function(){var s=load();if(s.introduced.indexOf(c.no)<0)s.introduced.push(c.no);save(s);route(n,true);}));
+}
+function intro(q,n){
+  show('<section class="lesson"><div class="stage-tag">新しい言い方</div><h2>赤い丸の<ruby>場所<rt>ばしょ</rt></ruby>を見よう</h2><div class="diagram">'+prepSvg(q.prep)+'</div><div class="lesson-word en">'+q.prep+audioButton(q.prep,'言い方を聞く')+'</div><p>'+meanings[q.prep]+'</p><div class="mimi-speech">'+face('mimi')+'<p>物と'+rubyText('目印')+'の位置の関係を見てね。</p></div><button class="btn" id="practice">練習する</button><p class="novoice" hidden>読み上げなしでも遊べるよ。</p></section>');
+  bindAudio(app);on('#practice',once(function(){practice(q,n);}));
+}
+function practice(q,n){
+  var pool=['in','on','under','by','next to','in front of','behind','between'].filter(function(p){return p!==q.prep&&!((p==='by'||p==='next to')&&(q.prep==='by'||q.prep==='next to'));});
+  var seen=new Set(),other=shuffle(pool).filter(function(p){var k=p==='next to'?'by':p;if(seen.has(k))return false;seen.add(k);return true;}).slice(0,3),opts=shuffle([q.prep].concat(other));
+  show('<section class="lesson"><div class="stage-tag">練習</div><h2>どの絵かな？</h2><div class="lesson-word en">'+q.prep+audioButton(q.prep,'言い方を聞く')+'</div><div class="lesson-grid">'+opts.map(function(p,i){return '<button class="diagram-pick" data-pr="'+i+'" aria-label="絵 '+(i+1)+'">'+prepSvg(p)+'</button>';}).join('')+'</div><p class="lesson-feedback" aria-live="polite">絵を1つ選ぼう。</p></section>');
+  bindAudio(app);
+  app.querySelectorAll('[data-pr]').forEach(function(b){b.onclick=once(function(){
+    app.querySelectorAll('[data-pr]').forEach(function(x){x.disabled=true;});
+    if(opts[+b.dataset.pr]===q.prep){
+      var s=load();if(s.learned.indexOf(q.prep)<0)s.learned.push(q.prep);save(s);
+      app.querySelector('.lesson-feedback').innerHTML='✓ '+meanings[q.prep]+'！<br><button class="btn" id="go" disabled>'+ (n-q.chap.start+1)+'問目へ</button>';
+      on('#go',once(function(){route(n,true);}));var go=app.querySelector('#go');timer=setTimeout(function(){go.disabled=false;},550);
+    }else{
+      app.querySelector('.lesson-feedback').innerHTML='<span>もう一度、赤い丸の<ruby>場所<rt>ばしょ</rt></ruby>を見よう。</span><br><button class="btn" id="again" disabled>図を見る</button>';
+      on('#again',once(function(){intro(q,n);}));var again=app.querySelector('#again');timer=setTimeout(function(){again.disabled=false;},550);
+    }
+  });});
+}
+function recordError(n,q,i){
+  var s=load(),e=s.errors[n]||{prep:Q[n].prep,landmark:Q[n].landmark,attempts:[]};
+  var t=q.mode==='A'?q.spots[i].label:q.choices[i];
+  if(e.attempts.indexOf(t)<0)e.attempts.push(t);
+  s.errors[n]=e;save(s);
+}
+/* 確認は既存の問題から同じ位置表現を選び直す。章末は元の目印も復習する。
+   物の見た目と位置（左右反転）、選択肢順を変える。章・設問番号には加算しない。 */
+var verifyRun=0,variantOrient={};
+function variant(n,kind){
+  var original=Q[n],pool=Q.filter(function(q){return q!==original&&q.prep===original.prep&&q.chap.no<=original.chap.no&&q.landmark!==original.landmark;});
+  var base=kind==='review'||!pool.length?original:shuffle(pool)[0];
+  var q=Object.assign({},base,{chap:original.chap,mirror:Math.random()<.5});
+  if(q.mode==='B')q.choices=shuffle(base.choices);
+  // 同じ問題しか使えない場合も、実物の種類を変えて確認する。極端なサイズ差・隠れ方の変化は避ける。
+  if(base===original&&base.object!=='treasure box'){
+    var swaps={ball:'apple',apple:'ball',bag:'book',book:'bag',key:'hat',hat:'key',cup:'book',cat:'bag'};
+    var obj=swaps[base.object],jp={ball:'ボール',apple:'りんご',bag:'かばん',book:'本',key:'かぎ',hat:'ぼうし',cup:'カップ',cat:'ねこ'};
+    if(obj){
+      q.object=obj;delete q.art;
+      q.instruction=base.instruction&&base.instruction.replace('the '+base.object,'the '+obj);
+      q.question=base.question&&base.question.replace('the '+base.object,'the '+obj);
+      q.correctText=base.correctText.replace('the '+base.object,'the '+obj);
+      q.ja=base.ja.replace(jp[base.object],jp[obj]).replace('いるよ','あるよ');
+      q.hint1=base.hint1.replace('the '+base.object,'the '+obj);
+      q.originalArt=objKey(base);
+    }
+  }
+  var tag=kind+':'+n+':'+base.id;
+  q.mirror=Object.prototype.hasOwnProperty.call(variantOrient,tag)?!variantOrient[tag]:true;
+  variantOrient[tag]=q.mirror;
+  return q;
+}
+function verify(n){play(n,variant(n,'verify'),'verify');}
+function chapterReview(c){
+  var s=load(),end=c.start+c.questions.length,used=s.review[c.no]||[],seen={},targets=[];
+  for(var n=c.start;n<end;n++){
+    var e=s.errors[n];if(!e)continue;
+    var key=e.prep+'|'+e.landmark;if(seen[key])continue;seen[key]=true;targets.push(n);
+  }
+  // 最大2問。位置表現が異なるものを優先し、同じ表現しかなければ目印の違いを復習する。
+  if(targets.length>2){var other=targets.find(function(n){return Q[n].prep!==Q[targets[0]].prep;});targets=[targets[0],other===undefined?targets[1]:other];}
+  var next=targets.find(function(i){return used.indexOf(i)<0;});
+  if(next===undefined){
+    if(s.reviewed.indexOf(c.no)<0)s.reviewed.push(c.no);save(s);
+    if(end===Q.length)ending();else cleared(c);return;
+  }
+  play(next,variant(next,'review'),'review');
+}
+function play(n,display,kind){
+  kind=kind||'main';
+  var q=display||Q[n],c=Q[n].chap,A=q.mode==='A',txt=A?q.instruction:q.question,p=load(),done=p.next;
+  var heading=kind==='main'?(n-c.start+1)+'問目':kind==='review'?'章のふり返り':'もう一度たしかめよう';
+  var scene=sceneSvg(q);
+  if(q.mirror)scene=scene.replace('<svg ','<svg style="transform:scaleX(-1)" ');
+  show('<div class="top"><h2>'+c.no+'章 '+rubyText(c.title)+'　<span class="stage-tag">'+heading+'</span></h2>'+stampsHtml(done)+'<button class="btn small" id="home">タイトルへ</button></div>'+
+    '<div id="map">'+mapHtml(c,done)+'</div>'+(c.keep?keptHtml(c):'')+
+    '<section class="play'+(A?'':' b')+(c.keep?' k':'')+'"><div class="ask"><div class="face">'+face(A?'mimi':q.friend)+'</div><div class="bubble"><p class="en" lang="en" id="text" tabindex="-1">'+txt+'</p>'+audioButton(txt,'英文を聞く')+'</div></div>'+
+    '<div class="scene">'+scene+(A?q.spots.map(function(p,i){
+      var o=P[q.originalArt||objKey(q)],w=Math.max(50,o.w+8),h=Math.max(50,o.h+4),cy=p.cy||p.y-o.h/2;
+      return '<button class="spot" data-i="'+i+'" aria-label="場所'+(i+1)+'" style="left:'+((q.mirror?360-p.x:p.x)/3.6)+'%;top:'+(cy/2.6)+'%;width:'+(w/3.6)+'%;height:'+(h/2.6)+'%"></button>';
     }).join(''):'')+'</div>'+
-    '<div class="panel" aria-live="polite"><p>'+(A?'<b>おいてみよう</b>　英文に合う場所を、うすい絵から1つタップしよう。':'<b>場所を教えよう</b>　絵に合う答えを1つえらぼう。')+'</p></div>'+
+    '<div class="panel" aria-live="polite"><p>'+(A?'<b>'+rubyText('場所')+'をタップ</b>':'<b>答えをえらぼう</b>')+'</p></div>'+
     '<div class="choices">'+(A?'':q.choices.map(function(t,i){
-      return '<div class="choice"><button class="pick en" lang="en" data-i="'+i+'">'+t+'</button><button class="say" data-say="'+i+'" aria-label="'+(i+1)+'番目の答えを聞く">'+SPK+'</button></div>';
-    }).join(''))+'<p class="novoice" hidden>この端末では英語の読み上げが使えません。英文を読んで遊べます。</p></div></section>');
-  cur={n:n,q:q,phase:'play',miss:0,last:-1,lock:0,tried:{}};
+      return '<div class="choice"><button class="pick en" lang="en" data-i="'+i+'">'+t+'</button>'+audioButton(t,(i+1)+'番目の答えを聞く')+'</div>';
+    }).join(''))+'<p class="novoice" hidden>英文を読んで遊べるよ。</p></div></section>');
+  cur={n:n,q:q,kind:kind,phase:'play',miss:0,last:-1,lock:Date.now()+420,tried:{}};
   on('#home',once(title));
   app.querySelectorAll('[data-i]').forEach(function(b){b.addEventListener('click',function(){answer(+b.dataset.i);});});
-  app.querySelectorAll('.say').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.say;speak(i<0?text:q.choices[i]);});});
-  refreshVoice();
+  bindAudio(app);
   app.querySelector('#text').focus({preventScroll:true});
 }
-
 function answer(i){
   var c=cur,now=Date.now();
-  if(!c||c.phase!=='play')return;
-  /* まちがえた直後の0.7秒は次の答えを受けつけない（総当たりの連打と、画面がずれたときの押しまちがいを防ぐ）。
-     同じ場所の連打は1回と数え、押し続ける間は待ち時間がのびる */
-  if(now<c.lock){if(i===c.last)c.lock=now+700;return;}
+  if(!c||c.phase!=='play'||now<c.lock)return;
   var q=c.q,A=q.mode==='A',good=A?q.spots[i].correct:q.choices[i]===q.correctText;
-  mark(c.n,good);
+  if(c.kind==='main')mark(c.n,good);
   if(good){finish(true,i);return;}
-  /* 同じ誤答を繰り返しても誤答数に数えない（ゆっくり同じ場所を押すだけでは進めない） */
   if(c.tried[i])return;
-  c.tried[i]=true;
-  c.miss++;c.last=i;c.lock=now+700;
-  if(c.miss>=3){finish(false,-1);return;}
-  if(A){
-    var g=app.querySelector('[data-g="'+i+'"]');
-    g.classList.add('tried');
-    app.querySelector('.spot[data-i="'+i+'"]').classList.add('tried');
-    g.classList.remove('shake');void g.getBoundingClientRect();g.classList.add('shake');
-  }else app.querySelector('.pick[data-i="'+i+'"]').classList.add('tried');
-  var panel=app.querySelector('.panel');
-  /* 3択は2回まちがえると残りが正解だけになるので、1回目から前置詞の図を出す */
-  var three=(A?q.spots:q.choices).length<=3;
-  if(c.miss===1&&!three){
-    panel.innerHTML='<p><b>ヒント1</b>　もう一度見てみよう。'+q.hint1+'</p>';
-  }else{
+  c.tried[i]=true;c.miss++;c.last=i;c.lock=now+900;
+  if(c.kind==='main')recordError(c.n,q,i);
+  // 確認・復習はヒントで選択肢を消さない。一度見直してから新しい配置で再挑戦。
+  var wrongCount=A?q.spots.filter(function(p){return !p.correct;}).length:q.choices.length-1;
+  if(c.kind!=='main'||c.miss>=Math.min(3,wrongCount)){finish(false,-1);return;}
+  var b=app.querySelector('[data-i="'+i+'"]');
+  b.classList.add('tried');
+  if(A)app.querySelector('[data-g="'+i+'"]').classList.add('tried');
+  var panel=app.querySelector('.panel'),three=wrongCount<=2;
+  if(c.miss===1&&!three){panel.innerHTML='<p><b>ヒント</b>　'+rubyText(q.hint1)+'</p>';}
+  else{
     glow(q);
-    var ps=[];
-    (A?[q.prep]:q.choices.map(prepOf)).forEach(function(p){if(ps.indexOf(p)<0)ps.push(p);});
-    panel.innerHTML='<p><b>'+(three?'ヒント':'ヒント2')+'</b>　'+(three&&c.miss===2?'もう一度、':'')+'光っている目印と、図の赤い丸の場所を見てみよう。</p><div class="preps">'+ps.map(function(p){
-      return '<figure>'+prepSvg(p)+'<figcaption class="en" lang="en">'+p+'</figcaption></figure>';
-    }).join('')+'</div>';
+    var ps=A?[q.prep]:q.choices.map(prepOf).filter(Boolean);
+    ps=Array.from(new Set(ps));
+    panel.innerHTML='<p><b>ヒント</b>　'+rubyText('目印と赤い丸の場所を見よう。')+'</p><div class="preps">'+ps.map(function(p){return '<figure>'+prepSvg(p)+'<figcaption class="en" lang="en">'+p+'</figcaption></figure>';}).join('')+'</div>';
   }
 }
+function finish(byChild,i){
+  var c=cur,q=c.q,A=q.mode==='A',n=c.n,chap=Q[n].chap,last=n+1===chap.start+chap.questions.length;
+  c.phase='done';
+  var s=load(),needs=c.kind==='main'&&(!byChild||s.first.charAt(n)==='0');
+  if(needs&&s.next===n){s.pending=n;save(s);}
+  var credited=c.kind==='main'&&!needs&&byChild||c.kind==='verify'&&byChild;
+  if(credited)advance(n);
+  if(c.kind==='review'&&byChild){
+    s=load();var a=s.review[chap.no]||[];if(a.indexOf(n)<0)a.push(n);s.review[chap.no]=a;save(s);
+  }
+  app.querySelector('#glow').innerHTML='';
+  app.querySelector('#map').innerHTML=mapHtml(chap,load().next);
+  if(A){
+    if(i<0)q.spots.forEach(function(s,k){if(s.correct&&i<0)i=k;});
+    q.spots.forEach(function(s,k){
+      var g=app.querySelector('[data-g="'+k+'"]');
+      if(k===i)g.innerHTML=variantSpot(q,true);
+      g.setAttribute('class',k===i?'pop':'gone');
+    });
+    app.querySelectorAll('.spot').forEach(function(b){b.disabled=true;});
+  }else app.querySelectorAll('.pick').forEach(function(b){
+    b.disabled=true;b.closest('.choices').classList.add('done');
+    if(q.choices[+b.dataset.i]===q.correctText){b.classList.remove('tried');b.classList.add('right');b.innerHTML='✓ '+highlighted(q);}
+  });
+  var panel=app.querySelector('.panel');
+  panel.classList.add('ok');
+  var label=needs?'たしかめ問題へ':!byChild?'もう一度たしかめる':c.kind==='review'?'ふり返りをつづける':last?(Object.keys(load().errors).some(function(k){return +k>=chap.start&&+k<=n;})?'ふり返りへ':'地図を見る'):(n-chap.start+2)+'問目へ';
+  panel.innerHTML='<p>'+(byChild?'✓ そのとおり！':'絵と答えを見くらべよう。')+'</p>'+
+    '<div class="answer-line"><p class="big en" lang="en">'+highlighted(q)+'</p>'+audioButton(q.correctText,'答えの英文を聞く')+'</div><p>'+rubyText(q.ja)+'</p>'+
+    '<div class="chunk-list">'+splitAnswer(q).map(function(t){return audioButton(t,t+' を聞く','chunk');}).join('')+'</div>'+
+    '<button class="btn" id="next" disabled>'+label+'</button>';
+  bindAudio(panel);
+  var nx=panel.querySelector('#next');
+  nx.addEventListener('click',function(){
+    if(cur!==c||c.phase!=='done')return;
+    c.phase='left';nx.disabled=true;
+    if(needs)verify(n);
+    else if(c.kind==='verify'&&!byChild)verify(n);
+    else if(c.kind==='review'){if(byChild)chapterReview(chap);else play(n,variant(n,'review'),'review');}
+    else route(n+1);
+  });
+  timer=setTimeout(function(){if(cur!==c)return;nx.disabled=false;nx.focus({preventScroll:true});if(nx.getBoundingClientRect().bottom>window.innerHeight)nx.scrollIntoView({block:'nearest'});},800);
+}
+function variantSpot(q,placed){
+  var k=objKey(q),old=q.originalArt;
+  if(!old)return spotArt(k,placed);
+  var scale=Math.min(P[old].w/P[k].w,P[old].h/P[k].h);
+  return '<g transform="scale('+scale+')">'+spotArt(k,placed)+'</g>';
+}
+
 function glow(q){
   app.querySelector('#glow').innerHTML=q.marks.map(function(m){
     var p=P[m[0]],s=m[3]||1,w=p.w*s+10,h=p.h*s+10;
@@ -575,57 +812,24 @@ function glow(q){
   }).join('');
 }
 
-/* i: 子どもが選んだ正解の番号。答えを見せるときは -1 */
-function finish(byChild,i){
-  var c=cur,q=c.q,A=q.mode==='A',n=c.n,chap=q.chap,last=n+1===chap.start+chap.questions.length;
-  c.phase='done';
-  advance(n);
-  app.querySelector('#glow').innerHTML='';
-  app.querySelector('#map').innerHTML=mapHtml(chap,n+1);
-  if(A){
-    /* 正解が2か所ある問題でも、置く物は1つだけ */
-    if(i<0)q.spots.forEach(function(s,k){if(s.correct&&i<0)i=k;});
-    q.spots.forEach(function(s,k){
-      var g=app.querySelector('[data-g="'+k+'"]');
-      if(k===i)g.innerHTML=spotArt(objKey(q),true);
-      g.setAttribute('class',k===i?'pop':'gone');
-    });
-    app.querySelectorAll('.spot').forEach(function(b){b.disabled=true;});
-  }else app.querySelectorAll('.pick').forEach(function(b){
-    b.disabled=true;b.closest('.choices').classList.add('done');
-    if(q.choices[+b.dataset.i]===q.correctText){b.classList.remove('tried');b.classList.add('right');b.textContent='✓ '+q.correctText;}
-  });
-  var panel=app.querySelector('.panel');
-  panel.classList.add('ok');
-  panel.innerHTML='<p>'+(byChild?(A?'✓ その場所だね！':'✓ そのとおり！'):'答えはこれだよ。絵といっしょに見てみよう。')+'</p>'+
-    '<p class="big en" lang="en">'+q.correctText+'</p><p>'+q.ja+'</p>'+
-    '<button class="btn" id="next" disabled>つぎへ</button>';
-  var nx=panel.querySelector('#next');
-  nx.addEventListener('click',function(){
-    if(cur!==c||c.phase!=='done')return;
-    c.phase='left';nx.disabled=true;
-    if(n+1>=Q.length)ending();else if(last)cleared(chap);else play(n+1);
-  });
-  /* 答えの連打がそのまま「つぎへ」にならないよう、少し待ってから押せるようにする */
-  timer=setTimeout(function(){
-    if(cur!==c)return;
-    nx.disabled=false;nx.focus({preventScroll:true});
-    if(nx.getBoundingClientRect().bottom>window.innerHeight)nx.scrollIntoView({block:'nearest'});
-  },600);
-}
 
 /* 章のおわり: スタンプと地図の全体 */
 function cleared(c){
   var n=c.start+c.questions.length;
   show('<section class="end"><h2 tabindex="-1">'+c.no+'章の スタンプ！</h2><svg class="stamp pop" viewBox="0 0 64 68" aria-hidden="true">'+STAMP+'</svg><p>'+c.clear+'</p>'+bigMap(n)+
     '<div class="row"><button class="btn" id="go">'+(c.no+1)+'章へ</button><button class="btn small" id="back">タイトルへ</button></div></section>');
-  on('#go',once(function(){play(n);}));
+  on('#go',once(function(){route(n,true);}));
   on('#back',once(title));
   app.querySelector('h2').focus({preventScroll:true});
 }
 
 function ending(){
-  var c=CHAPTERS[CHAPTERS.length-1],e=c.ending,art=e.svg.split('{S}').join(S);
+  var c=CHAPTERS[CHAPTERS.length-1],e=c.ending;
+  if(!e){
+    show('<section class="end"><h2 tabindex="-1">地図が完成したよ！</h2>'+bigMap(Q.length)+'<p>'+c.clear+'</p><button class="btn" id="back">タイトルへ</button></section>');
+    on('#back',once(title));return;
+  }
+  var art=e.svg.split('{S}').join(S);
   ['mimi','squirrel','bird','bear'].forEach(function(k){
     art=art.split('{'+k+'}').join(face(k).replace('<svg ','<svg width="64" height="64" '));
   });
